@@ -1,0 +1,70 @@
+const display = document.getElementById("display");
+const buttons = document.querySelectorAll("button");
+
+let expression = "";
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const value = button.innerText;
+
+        switch(value){
+
+            case "AC":
+                expression = "";
+                break;
+
+            case "⌫":
+                expression = expression.slice(0,-1);
+                break;
+
+            case "=":
+                try{
+                    expression = eval(
+                        expression
+                        .replace(/×/g,"*")
+                        .replace(/÷/g,"/")
+                        .replace(/−/g,"-")
+                    ).toString();
+                }catch{
+                    expression = "Error";
+                }
+                break;
+
+            default:
+                if(expression === "Error")
+                    expression = "";
+
+                expression += value;
+        }
+
+        display.value = expression;
+    });
+
+});
+
+document.addEventListener("keydown",(e)=>{
+
+    if((e.key>='0'&&e.key<='9') || "+-*/().".includes(e.key)){
+        expression += e.key;
+    }
+
+    if(e.key==="Backspace"){
+        expression = expression.slice(0,-1);
+    }
+
+    if(e.key==="Escape"){
+        expression="";
+    }
+
+    if(e.key==="Enter"){
+        try{
+            expression = eval(expression).toString();
+        }catch{
+            expression="Error";
+        }
+    }
+
+    display.value=expression;
+});
